@@ -1,0 +1,97 @@
+
+# ============================================================
+# MARKET DATA CENTRALIZER
+# Kubernetes manifests
+# Namespace: financial-platform
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. CONFIGMAP
+# Configurações não sensíveis da aplicação
+# ------------------------------------------------------------
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: market-data-config
+  namespace: financial-platform
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  ASPNETCORE_URLS: "http://+:8080"
+
+---
+# ------------------------------------------------------------
+# 2. DEPLOYMENT
+# Gerencia os Pods da API
+# ------------------------------------------------------------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: market-data-api
+  namespace: financial-platform
+  labels:
+    app: market-data-api
+spec:
+  replicas: 1
+
+  revisionHistoryLimit: 3
+
+  selector:
+    matchLabels:
+      app: market-data-api
+
+  template:
+    metadata:
+      labels:
+        app: market-data-api
+
+    spec:
+      terminationGracePeriodSeconds: 30
+
+      containers:
+        - name: market-data-api
+
+          # Imagem que será construída e importada no K3s
+          image: market-data-centralizer:1.0.0
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          # Variáveis de ambiente não sensíveis
+          envFrom:
+            - configMapRef:
+                name: market-data-config
+
+          # Recursos reservados e limites do container
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
+
+---
+# ------------------------------------------------------------
+# 3. SERVICE
+# Comunicação interna com a API dentro do Kubernetes
+# ------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: market-data-service
+  namespace: financial-platform
+spec:
+  type: ClusterIP
+
+  selector:
+    app: market-data-api
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080

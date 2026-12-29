@@ -15,7 +15,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{358CE0A0-B3E
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{595BAF3E-B8C6-4020-9444-AE587C5FC3BE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MarketDataCentralizer.Tests", "MarketDataCentralizer.Tests\MarketDataCentralizer.Tests.csproj", "{121E8F6D-460E-4FEB-985B-364BCB30DAEF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MarketDataCentralizer.Tests", "MarketDataCentralizer.Tests\MarketDataCentralizer.Tests.csproj", "{121E8F6D-460E-4FEB-985B-364BCB30DAEF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "k8s", "k8s", "{2696017A-81EF-46BE-9D93-CC5DEF5684FE}"
+	ProjectSection(SolutionItems) = preProject
+		market-data.yaml = market-data.yaml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
