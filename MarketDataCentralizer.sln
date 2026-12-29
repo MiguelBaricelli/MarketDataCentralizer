@@ -22,6 +22,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "k8s", "k8s", "{2696017A-81E
 		market-data.yaml = market-data.yaml
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "github", "github", "{671DCEB8-AFC9-4DCF-B810-95DA64DCF650}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "workflows", "workflows", "{5C44B4AB-B34C-4CEE-91FE-4DFA5142029F}"
+	ProjectSection(SolutionItems) = preProject
+		ci-build.yml = ci-build.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -58,6 +65,7 @@ Global
 		{F26F60B3-129D-48C1-9B67-B3609F7D6BD2} = {358CE0A0-B3E9-4259-9E2C-ACF18E89E928}
 		{D962809F-B5F6-49D3-BD53-CBB24DE3FFA1} = {358CE0A0-B3E9-4259-9E2C-ACF18E89E928}
 		{121E8F6D-460E-4FEB-985B-364BCB30DAEF} = {595BAF3E-B8C6-4020-9444-AE587C5FC3BE}
+		{5C44B4AB-B34C-4CEE-91FE-4DFA5142029F} = {671DCEB8-AFC9-4DCF-B810-95DA64DCF650}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {011D959B-EC09-4BD3-B737-AE3F24C107B5}
