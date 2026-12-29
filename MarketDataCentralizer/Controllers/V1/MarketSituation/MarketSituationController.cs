@@ -36,7 +36,6 @@ namespace MarketDataCentralizer.Controllers.V1.MarketSituation
             }
         }
 
-        []
         [HttpGet("MarketSituationByCountry/{region}")]
         public async Task<ActionResult<List<MarketSituationInfo>>> GetMarketSituationByCountryAsync(string region)
         {
