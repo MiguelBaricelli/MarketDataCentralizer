@@ -1,0 +1,58 @@
+
+name: CD - Deploy Market Data Centralizer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão da imagem para implantação"
+        required: true
+        default: "1.0.0"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to Lightsail
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate version
+        env:
+          IMAGE_TAG: ${{ inputs.version }}
+        run: |
+          if [[ ! "$IMAGE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Versão inválida. Use o formato 1.0.0"
+            exit 1
+          fi
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          SSH_HOST_KEY: ${{ secrets.LIGHTSAIL_HOST_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+
+          chmod 600 ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy application
+        env:
+          LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
+          LIGHTSAIL_USER: ${{ secrets.LIGHTSAIL_USER }}
+          IMAGE_TAG: ${{ inputs.version }}
+        run: |
+          ssh \
+            -i ~/.ssh/id_ed25519 \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            "$LIGHTSAIL_USER@$LIGHTSAIL_HOST" \
+            "sudo -n k3s kubectl apply -f /home/ubuntu/MarketDataCentralizer/market-data.yaml &&
+             sudo -n k3s kubectl set image deployment/market-data-api market-data-api=ghcr.io/miguelbaricelli/market-data-centralizer:${IMAGE_TAG} -n financial-platform &&
+             sudo -n k3s kubectl rollout status deployment/market-data-api -n financial-platform --timeout=180s"
