@@ -1,5 +1,6 @@
 ﻿using MarketDataCentralizer.Application.Services.MarketSituation;
 using MarketDataCentralizer.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketDataCentralizer.Controllers.V1.MarketSituation
@@ -14,6 +15,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketSituation
             _marketSituationService = marketSituationService;
         }
 
+        [Authorize]
         [HttpGet("AllMarketSituation")]
         public async Task<ActionResult<MarketSituationResponse>> GetMarketSituationAsync()
         {
@@ -34,6 +36,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketSituation
             }
         }
 
+        []
         [HttpGet("MarketSituationByCountry/{region}")]
         public async Task<ActionResult<List<MarketSituationInfo>>> GetMarketSituationByCountryAsync(string region)
         {
@@ -54,6 +57,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketSituation
             }
         }
 
+        [Authorize]
         [HttpGet("OpenMarkets")]
         public async Task<ActionResult<List<string>>> GetOpenMarketsAsync()
         {

@@ -1,5 +1,6 @@
 ﻿using MarketDataCentralizer.Application.Interfaces;
 using MarketDataCentralizer.Domain.Models.BraApi;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketDataCentralizer.Controllers.V1.MarketDataBr
@@ -15,7 +16,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketDataBr
             _dataMarketBrazilService = dataMarketBrazilService;
         }
 
-        //[Authorize]
+        [Authorize]
         [HttpGet("BR/MarketData/{symbol}")]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status400BadRequest)]
@@ -42,7 +43,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketDataBr
             }
         }
 
-        //[Authorize]
+        [Authorize]
         [HttpGet("BR/ListAssetsInfo/{symbol}")]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status400BadRequest)]
@@ -69,7 +70,7 @@ namespace MarketDataCentralizer.Controllers.V1.MarketDataBr
             }
         }
 
-        //[Authorize]
+        [Authorize]
         [HttpGet("BR/RegularData/{symbol}")]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(BrApiRequest), StatusCodes.Status400BadRequest)]

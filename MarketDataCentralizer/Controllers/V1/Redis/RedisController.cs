@@ -1,4 +1,5 @@
 ﻿using MarketDataCentralizer.Application.Services.Redis;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketDataCentralizer.Controllers.V1.Redis
@@ -14,6 +15,7 @@ namespace MarketDataCentralizer.Controllers.V1.Redis
             _redisTestService = redisTestService;
         }
 
+        [Authorize]
         [HttpPut("TestRedis/{collection}/{value}/{time}")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
@@ -35,6 +37,8 @@ namespace MarketDataCentralizer.Controllers.V1.Redis
                 throw new Exception("Erro ao buscar os dados.", ex);
             }
         }
+
+        [Authorize]
         [HttpGet("GetRedis/{collection}")]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(string), StatusCodes.Status400BadRequest)]
