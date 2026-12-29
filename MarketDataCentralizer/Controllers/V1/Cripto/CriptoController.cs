@@ -1,5 +1,6 @@
 ﻿using MarketDataCentralizer.Domain.Interfaces.Cripto;
 using MarketDataCentralizer.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static System.Net.WebRequestMethods;
 
@@ -18,6 +19,7 @@ namespace MarketDataCentralizer.Controllers.V1.Cripto
             _logger = logger;
         }
 
+        [Authorize]
         [HttpGet]
         [ProducesResponseType(typeof(StockDividendResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(StockDividendResponse), StatusCodes.Status400BadRequest)]

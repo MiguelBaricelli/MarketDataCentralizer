@@ -1,5 +1,6 @@
 ﻿using MarketDataCentralizer.Application.Interfaces;
 using MarketDataCentralizer.Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MarketDataCentralizer.Controllers.V1.Dividends
@@ -16,6 +17,7 @@ namespace MarketDataCentralizer.Controllers.V1.Dividends
 
         }
 
+        [Authorize]
         [HttpGet("EUA/Dividends/{symbol}")]
         [ProducesResponseType(typeof(StockDividendResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(StockDividendResponse), StatusCodes.Status400BadRequest)]

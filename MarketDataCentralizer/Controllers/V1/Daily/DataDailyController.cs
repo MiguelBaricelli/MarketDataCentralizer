@@ -62,7 +62,8 @@ namespace MarketDataCentralizer.Controllers.V1.Daily
         /// </summary>
         /// <param name="ativo">Símbolo do ativo (ex.: MSFT, AAPL, IBM)</param>
         /// <returns>Objeto FinanceSummaryDto com variância e status do ativo</returns>
-        
+
+        [Authorize]
         [HttpGet("EUA/AllData/{ativo}")]
         [ProducesResponseType(typeof(Dictionary<string, AlphaVantageDailyDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(Dictionary<string, AlphaVantageDailyDto>), StatusCodes.Status400BadRequest)]
