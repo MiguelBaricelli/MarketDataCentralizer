@@ -53,6 +53,8 @@ jobs:
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             "$LIGHTSAIL_USER@$LIGHTSAIL_HOST" \
-            "sudo -n k3s kubectl apply -f /home/ubuntu/MarketDataCentralizer/market-data.yaml &&
+            "git -C /home/ubuntu/MarketDataCentralizer pull --ff-only origin main &&
+             sudo -n k3s kubectl apply -f /home/ubuntu/MarketDataCentralizer/market-data.yaml &&
              sudo -n k3s kubectl set image deployment/market-data-api market-data-api=ghcr.io/miguelbaricelli/market-data-centralizer:${IMAGE_TAG} -n financial-platform &&
-             sudo -n k3s kubectl rollout status deployment/market-data-api -n financial-platform --timeout=180s"
+             sudo -n k3s kubectl rollout status deployment/market-data-api -n financial-platform --timeout=180s &&
+             sudo -n k3s kubectl get ingress -n financial-platform"
