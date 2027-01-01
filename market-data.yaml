@@ -1,14 +1,10 @@
-
 # ============================================================
 # MARKET DATA CENTRALIZER
 # Kubernetes manifests
 # Namespace: financial-platform
 # ============================================================
 
-# ------------------------------------------------------------
 # 1. CONFIGMAP
-# Configurações não sensíveis da aplicação
-# ------------------------------------------------------------
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -19,10 +15,7 @@ data:
   ASPNETCORE_URLS: "http://+:8080"
 
 ---
-# ------------------------------------------------------------
 # 2. DEPLOYMENT
-# Gerencia os Pods da API
-# ------------------------------------------------------------
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,7 +25,6 @@ metadata:
     app: market-data-api
 spec:
   replicas: 1
-
   revisionHistoryLimit: 3
 
   selector:
@@ -49,36 +41,30 @@ spec:
 
       containers:
         - name: market-data-api
-
-          # Imagem que será construída e importada no K3s
-          image: market-data-centralizer:1.0.0
-          imagePullPolicy: Never
+          image: ghcr.io/miguelbaricelli/market-data-centralizer:1.0.0
+          imagePullPolicy: Always
 
           ports:
             - name: http
               containerPort: 8080
               protocol: TCP
 
-          # Variáveis de ambiente não sensíveis
           envFrom:
             - configMapRef:
                 name: market-data-config
+            - secretRef:
+                name: market-data-secrets
 
-          # Recursos reservados e limites do container
           resources:
             requests:
               cpu: "100m"
               memory: "128Mi"
-
             limits:
               cpu: "500m"
               memory: "384Mi"
 
 ---
-# ------------------------------------------------------------
 # 3. SERVICE
-# Comunicação interna com a API dentro do Kubernetes
-# ------------------------------------------------------------
 apiVersion: v1
 kind: Service
 metadata:
@@ -89,6 +75,42 @@ spec:
 
   selector:
     app: market-data-api
+
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8080
+
+---
+# 4. INGRESS - TRAEFIK
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: market-data-ingress
+  namespace: financial-platform
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: market-data-service
+                port:
+                  number: 80
+
+          - path: /v1
+            pathType: Prefix
+            backend:
+              service:
+                name: market-data-service
+                port:
+                  number: 80
+
 
   ports:
     - name: http
